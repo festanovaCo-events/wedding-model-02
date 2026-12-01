@@ -1,11 +1,5 @@
-<div class="flex flex-col items-center justify-center gap-4 px-4 w-full">
-    <div class="flex items-center justify-center w-20 h-20 md:w-24 md:h-24 rounded-full bg-red-100 mb-2 text-red-600">
-        <hugeicons-icon [icon]="declinedIcon" [size]="40" color="currentColor" [strokeWidth]="2" />
-    </div>
-    <h2 class="text-heading font-bold text-xl md:text-2xl lg:text-3xl text-center font-cookie">
-        {{ copy.declinedTitle }}
-    </h2>
-    <p class="text-theme-text text-sm md:text-base lg:text-lg text-center max-w-md">
-        {{ copy.declinedText }}
-    </p>
-</div>
+<article class="m02-rsvp__response" aria-live="polite">
+  <p class="m02-rsvp__kicker">{{ copy.declinedKicker }}</p>
+  <h2 class="m02-rsvp__response-title">{{ copy.declinedTitle }}</h2>
+  <p class="m02-rsvp__response-text">{{ copy.declinedText }}</p>
+</article>
