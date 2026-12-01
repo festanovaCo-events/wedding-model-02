@@ -1226,6 +1226,102 @@ html:has(.m02-page) #toast-container > .toast-info .toast-progress {
   }
 }
 
+/* ---------- Vista de invitación expirada ---------- */
+
+app-wedding-expired-page {
+  font-family: 'Open Sans', sans-serif;
+}
+
+app-wedding-expired-page .font-cookie {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+app-wedding-expired-page h1 {
+  font-size: 1.55rem;
+}
+
+app-wedding-expired-page h2,
+app-wedding-expired-page app-expired-banner .font-cookie {
+  font-size: 1.15rem;
+}
+
+app-wedding-expired-page app-invitation-card .font-cookie {
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+app-wedding-expired-page header > p.uppercase {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+app-wedding-expired-page .text-sm {
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+app-wedding-expired-page .text-xs {
+  font-size: 0.58rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 768px) {
+  app-wedding-expired-page h1 {
+    font-size: 1.8rem;
+  }
+
+  app-wedding-expired-page h2,
+  app-wedding-expired-page app-expired-banner .font-cookie {
+    font-size: 1.35rem;
+  }
+
+  app-wedding-expired-page app-invitation-card .font-cookie {
+    font-size: 1.05rem;
+  }
+
+  app-wedding-expired-page header > p.uppercase {
+    font-size: 0.68rem;
+  }
+
+  app-wedding-expired-page .text-sm {
+    font-size: 0.9rem;
+  }
+
+  app-wedding-expired-page .text-xs {
+    font-size: 0.68rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  app-wedding-expired-page h1 {
+    font-size: 2rem;
+  }
+
+  app-wedding-expired-page h2,
+  app-wedding-expired-page app-expired-banner .font-cookie {
+    font-size: 1.5rem;
+  }
+
+  app-wedding-expired-page app-invitation-card .font-cookie {
+    font-size: 1.2rem;
+  }
+
+  app-wedding-expired-page header > p.uppercase {
+    font-size: 0.72rem;
+  }
+
+  app-wedding-expired-page .text-sm {
+    font-size: 0.98rem;
+  }
+
+  app-wedding-expired-page .text-xs {
+    font-size: 0.72rem;
+  }
+}
+
 @media(min-width:768px) {
   .m02-couple-names__wife,
   .m02-couple-names__husband {
