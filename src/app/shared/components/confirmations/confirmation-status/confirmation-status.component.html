@@ -1,28 +1,21 @@
-<div class="flex flex-col items-center justify-center gap-4 px-4 w-full">
-    <div
-        class="flex items-center justify-center w-20 h-20 md:w-24 md:h-24 rounded-full bg-green-100 mb-2 animate-pulse text-green-600">
-        <hugeicons-icon [icon]="acceptedIcon" [size]="40" color="currentColor" [strokeWidth]="2" />
+<article class="m02-rsvp__response" aria-live="polite">
+  <p class="m02-rsvp__kicker">{{ copy.acceptedKicker }}</p>
+  <h2 class="m02-rsvp__response-title">{{ copy.acceptedTitle }}</h2>
+  <p class="m02-rsvp__response-text">{{ copy.acceptedText }}</p>
+  @if (confirmedGuestNames.length > 0) {
+    <div class="m02-rsvp__guests-block">
+      <div class="m02-rsvp__guests-head">
+        <span class="m02-rsvp__guests-count" aria-hidden="true">{{ confirmedGuestNames.length }}</span>
+        <p class="m02-rsvp__guests-label">{{ copy.guestsHeading }}</p>
+      </div>
+      <ul class="m02-rsvp__guests" role="list">
+        @for (name of confirmedGuestNames; track name; let i = $index) {
+          <li class="m02-rsvp__guest">
+            <span class="m02-rsvp__guest-index" aria-hidden="true">{{ guestIndex(i + 1) }}</span>
+            <span class="m02-rsvp__guest-name">{{ name }}</span>
+          </li>
+        }
+      </ul>
     </div>
-    <h2 class="text-heading font-bold text-xl md:text-2xl lg:text-3xl text-center font-cookie">
-        {{ copy.acceptedTitle }}
-    </h2>
-    <p class="text-theme-text text-sm md:text-base lg:text-lg text-center max-w-md">
-        {{ copy.acceptedText }}
-    </p>
-
-    <div *ngIf="confirmedGuestNames.length > 0" class="mt-4 flex flex-col items-center gap-3 w-full max-w-xs">
-        <div
-            class="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-primary text-white text-xl md:text-2xl font-bold">
-            {{ confirmedGuestNames.length }}
-        </div>
-        <h3 class="text-heading font-bold text-base md:text-lg uppercase tracking-wider">
-            {{ copy.guestsHeading }}
-        </h3>
-        <ul class="flex flex-col gap-2 w-full">
-            <li *ngFor="let name of confirmedGuestNames"
-                class="bg-surface-alt text-theme-text text-sm md:text-base text-center py-3 px-4 rounded-lg capitalize">
-                {{ name }}
-            </li>
-        </ul>
-    </div>
-</div>
+  }
+</article>
