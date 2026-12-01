@@ -1,14 +1,6 @@
-<div class="flex flex-col items-center justify-center gap-4 px-4 w-full">
-    <div class="flex items-center justify-center w-20 h-20 md:w-24 md:h-24 rounded-full bg-primary/10 mb-2 text-primary">
-        <hugeicons-icon [icon]="errorIcon" [size]="40" color="currentColor" [strokeWidth]="2" />
-    </div>
-    <h2 class="text-heading font-bold text-xl md:text-2xl lg:text-3xl text-center font-cookie">
-        {{ copy.errorTitle }}
-    </h2>
-    <p class="text-theme-text text-sm md:text-base lg:text-lg text-center max-w-md">
-        {{ copy.errorText }}
-    </p>
-    <p class="text-primary-soft text-xs md:text-sm text-center max-w-md mt-2">
-        {{ copy.errorHint }}
-    </p>
-</div>
+<article class="m02-rsvp__response" aria-live="polite">
+  <p class="m02-rsvp__kicker">{{ copy.errorKicker }}</p>
+  <h2 class="m02-rsvp__response-title">{{ copy.errorTitle }}</h2>
+  <p class="m02-rsvp__response-text">{{ copy.errorText }}</p>
+  <p class="m02-rsvp__error-hint">{{ copy.errorHint }}</p>
+</article>
