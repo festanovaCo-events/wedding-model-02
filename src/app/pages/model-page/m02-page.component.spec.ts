@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, provideRouter } from '@angular/router';
 import { BehaviorSubject, Observable, of } from 'rxjs';
-import { APP_ROUTES } from '../../shared/constants/navigation/app-routes';
-import { WEDDING_INFO } from '../../shared/constants/identity/wedding-info';
+import { APP_ROUTES } from '../../shared/constants/navigation/app-routes.constant';
+import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 import { InvitationInfoResponse, InvitationStatus } from '../../shared/interfaces/invitation.interface';
 import { INVITATION_API, InvitationApi } from '../../shared/services/invitation-api';
 import { ConfirmationGuideStore } from '../../shared/services/confirmation-guide.store';

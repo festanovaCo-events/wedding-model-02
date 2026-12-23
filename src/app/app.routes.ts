@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { APP_ROUTE_PATHS } from './shared/constants/navigation/app-routes';
+import { APP_ROUTE_PATHS } from './shared/constants/navigation/app-routes.constant';
 
 export const routes: Routes = [
   {

@@ -1,4 +1,4 @@
-import { INVITATION_MESSAGES } from './invitation-messages';
+import { INVITATION_MESSAGES } from './invitation-messages.constant';
 
 export const CONFIRMATION_COPY = {
   attendQuestion: '¿Asistes a nuestra boda?',

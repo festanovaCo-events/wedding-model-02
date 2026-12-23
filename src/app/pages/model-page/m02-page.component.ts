@@ -5,7 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY } from 'rxjs';
 import { catchError, filter, switchMap } from 'rxjs/operators';
 import { MODEL_02_INFO } from '../../constants/m02-info';
-import { APP_ROUTES, PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE } from '../../shared/constants/navigation/app-routes';
+import { APP_ROUTES, PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE } from '../../shared/constants/navigation/app-routes.constant';
 import { M02HeroComponent } from '../../components/hero/m02-hero.component';
 import { M02InvitationComponent } from '../../components/invitation/m02-invitation.component';
 import { M02EventsComponent } from '../../components/events/m02-events.component';
