@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { API_ROUTES } from '../constants/api-routes';
+import { API_ROUTES } from '../constants/navigation/api-routes.constant';
 import {
   AcceptInvitationRequest,
   AcceptInvitationResponse,

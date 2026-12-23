@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MODEL_02_INFO } from '../../constants/m02-info';
+import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
 
 @Component({
   selector: 'app-m02-adults-only',

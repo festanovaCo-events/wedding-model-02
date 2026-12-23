@@ -1,4 +1,4 @@
-import { INVITATION_MESSAGES } from './invitation-messages';
+import { INVITATION_MESSAGES } from './invitation-messages.constant';
 
 export const CONFIRMATION_COPY = {
   attendQuestion: '¿Asistes a nuestra boda?',
@@ -35,4 +35,5 @@ export const CONFIRMATION_COPY = {
   errorTitle: 'Oops, algo salió mal',
   errorText: 'No pudimos cargar tu información de invitación en este momento.',
   errorHint: 'Por favor, intenta recargar la página o contacta con el organizador del evento.',
+  close: 'Cerrar',
 } as const;

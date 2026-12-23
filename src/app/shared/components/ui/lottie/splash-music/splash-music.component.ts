@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { AnimationOptions, LottieComponent } from 'ngx-lottie';
 import { Component, EventEmitter, Output, OnInit } from '@angular/core';
 import { AnimationItem } from 'lottie-web';
-import { WEDDING_INFO } from '../../../../constants/wedding-info';
+import { WEDDING_INFO } from '../../../../constants/identity/wedding.constant';
 
 @Component({
   selector: 'app-splash-music',

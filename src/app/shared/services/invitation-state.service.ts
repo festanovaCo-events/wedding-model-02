@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import { catchError, finalize, map, switchMap, tap } from 'rxjs/operators';
-import { INVITATION_MESSAGES } from '../constants/invitation-messages';
+import { INVITATION_MESSAGES } from '../constants/copy/invitation-messages.constant';
 import {
   AcceptInvitationResponse,
   DeclineInvitationResponse,

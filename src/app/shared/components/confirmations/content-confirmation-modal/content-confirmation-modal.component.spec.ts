@@ -3,7 +3,7 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { BehaviorSubject, of, throwError } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
-import { GUEST_STEP_DELAY_MS } from '../../../constants/ui-timing';
+import { GUEST_STEP_DELAY_MS } from '../../../constants/timing/ui-timing.constant';
 import { InvitationInfoResponse } from '../../../interfaces/invitation.interface';
 import { InvitationStateService } from '../../../services/invitation-state.service';
 import { ContentConfirmationModalComponent } from './content-confirmation-modal.component';

@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { CONFIRMATION_COPY } from '../../../constants/confirmation-copy';
+import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
 import type { InvitationInfoResponse } from '../../../interfaces/invitation.interface';
 import {
   confirmedGuestNamesFromInvitation,

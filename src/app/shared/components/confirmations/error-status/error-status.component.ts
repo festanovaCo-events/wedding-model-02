@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CONFIRMATION_COPY } from '../../../constants/confirmation-copy';
+import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
 
 @Component({
   selector: 'app-error-status',

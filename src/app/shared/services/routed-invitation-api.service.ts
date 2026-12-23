@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_MOCK_FLAGS } from '../constants/api-mock-flags';
+import { API_MOCK_FLAGS } from '../constants/navigation/api-mock-flags.constant';
 import {
   AcceptInvitationResponse,
   DeclineInvitationResponse,

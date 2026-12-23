@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { GiftIcon, Mail01Icon } from '@hugeicons/core-free-icons';
-import { MODEL_02_INFO } from '../../constants/m02-info';
+import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
 
 @Component({
   selector: 'app-m02-gifts',

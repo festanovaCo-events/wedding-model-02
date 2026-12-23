@@ -10,10 +10,11 @@ Un archivo de componente (`src/app/components/`, `src/app/shared/components/`) e
 
 ## Dónde va cada cosa
 
-- Interfaces y tipos compartidos: `src/app/shared/interfaces/`. Si el tipo solo describe el copy del modelo, vive junto a ese copy en `src/app/constants/`.
-- Constantes (números, claves, límites) y copy: `src/app/constants/m02-info.ts` y `src/app/shared/constants/`. El componente las recibe o las importa; no las declara.
+- Interfaces y tipos compartidos: `src/app/shared/interfaces/`. Si el tipo solo describe el copy del modelo, vive junto a ese copy en `src/app/constants/copy/`.
+- Constantes (números, claves, límites) y copy: `src/app/constants/` y `src/app/shared/constants/`. El componente las recibe o las importa; no las declara.
 - Utilidades (funciones puras, mapeos, formato): `src/app/shared/utils/`. Reglas de dominio: `src/app/shared/domain/`.
-- Rutas de API, mensajes e identidad del modelo: `src/app/shared/constants/`. No se reescriben dentro del componente.
+- Identidad de la boda: `src/app/shared/constants/identity/`. Rutas de la app y del API: `src/app/shared/constants/navigation/`. Copy compartido: `src/app/shared/constants/copy/`. Copy del modelo: `src/app/constants/copy/`. Identidad del modelo: `src/app/constants/identity/`. Iconos del modelo: `src/app/constants/icons/`. Assets del modelo: `src/app/constants/assets/`. Claves de almacenamiento: `src/app/shared/constants/storage/`. Tiempos de UI: `src/app/shared/constants/timing/`.
+- Los archivos de constantes viven solo en `src/app/constants/` y `src/app/shared/constants/`. No se crean carpetas `constants/` dentro de layout, services o components.
 - No añadas código nuevo bajo `src/app/features/`.
 
 ## Magic strings
@@ -49,7 +50,7 @@ export class CardComponent {
 Eso vive al lado y el componente solo lo usa:
 
 ```ts
-import { MODEL_02_INFO } from '../../constants/m02-info';
+import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
 import type { CardView } from '../../shared/interfaces/card.interface';
 import { labelOf } from '../../shared/utils/label';
 
