@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY } from 'rxjs';
 import { catchError, filter, switchMap } from 'rxjs/operators';
+import { MODEL_02_ASSETS } from '../../constants/assets/m02.constant';
 import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
 import { APP_ROUTES, PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE, TOKEN_QUERY_PARAM } from '../../shared/constants/navigation/app-routes.constant';
 import { M02HeroComponent } from '../../components/hero/m02-hero.component';
@@ -43,7 +44,7 @@ import { shouldShowExpiredInvitationPage } from '../../shared/utils/confirmation
   templateUrl: './m02-page.component.html',
 })
 export class M02PageComponent implements OnInit {
-  readonly assets = MODEL_02_INFO.assets;
+  readonly assets = MODEL_02_ASSETS;
   readonly guide = MODEL_02_INFO.confirmationGuide;
 
   showConfirmationGuide = false;

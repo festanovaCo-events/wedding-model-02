@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
+import { MODEL_02_IDENTITY } from '../../constants/identity/m02.constant';
 
 @Component({
   selector: 'app-m02-events',
@@ -9,8 +10,10 @@ import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
   templateUrl: './m02-events.component.html',
 })
 export class M02EventsComponent {
-  readonly info = MODEL_02_INFO;
-  readonly events = [MODEL_02_INFO.events.ceremony, MODEL_02_INFO.events.reception];
+  readonly events = [
+    { title: MODEL_02_INFO.events.ceremony.title, ...MODEL_02_IDENTITY.events.ceremony },
+    { title: MODEL_02_INFO.events.reception.title, ...MODEL_02_IDENTITY.events.reception },
+  ];
 
   openLocation(url: string): void {
     window.open(url, '_blank', 'noopener,noreferrer');
