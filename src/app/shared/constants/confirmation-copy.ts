@@ -19,6 +19,7 @@ export const CONFIRMATION_COPY = {
   saveGuest: 'Guardar',
   guestList: (count: number, maximum: number) => `Lista de acompañantes (${count}/${maximum}):`,
   guestMaximum: (maximum: number) => `Máximo ${maximum} acompañantes.`,
+  assigned: 'Asignado',
   deleteGuest: 'Eliminar',
   send: 'Enviar',
   partialQuotas: (registered: number, seats: number) =>
