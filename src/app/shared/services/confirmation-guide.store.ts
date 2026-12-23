@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { STORAGE_FLAG_SET, STORAGE_KEYS } from '../constants/storage-keys.constant';
+import { STORAGE_FLAG_SET, STORAGE_KEYS } from '../constants/storage/storage-keys.constant';
 
 @Injectable({ providedIn: 'root' })
 export class ConfirmationGuideStore {

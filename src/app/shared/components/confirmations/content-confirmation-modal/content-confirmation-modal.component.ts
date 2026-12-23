@@ -5,7 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ToastrService } from 'ngx-toastr';
 import { filter } from 'rxjs/operators';
 import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
-import { GUEST_STEP_DELAY_MS } from '../../../constants/ui-timing.constant';
+import { GUEST_STEP_DELAY_MS } from '../../../constants/timing/ui-timing.constant';
 import { INVITATION_MESSAGES } from '../../../constants/copy/invitation-messages.constant';
 import { GuestList } from '../../../domain/guest-list';
 import { ConfirmationStep } from '../../../interfaces/confirmation-step';
