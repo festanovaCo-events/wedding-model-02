@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CONFIRMATION_COPY } from '../../../constants/copy/confirmation.constant';
 
 @Component({
   selector: 'app-modal',
@@ -9,6 +10,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   styleUrl: './modal.component.css',
 })
 export class ModalComponent {
+  readonly closeLabel = CONFIRMATION_COPY.close;
   @Input() show = false;
   @Output() close = new EventEmitter<void>();
 

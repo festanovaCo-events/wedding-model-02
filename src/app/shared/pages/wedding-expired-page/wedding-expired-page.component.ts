@@ -7,7 +7,7 @@ import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { FavouriteIcon } from '@hugeicons/core-free-icons';
 import { ExpiredBannerComponent } from '../../components/expired-banner/expired-banner.component';
 import { InvitationCardComponent } from '../../components/invitation-card/invitation-card.component';
-import { APP_ROUTES, INVITATION_PREVIEW_PATH } from '../../constants/navigation/app-routes.constant';
+import { APP_ROUTES, INVITATION_PREVIEW_PATH, TOKEN_QUERY_PARAM } from '../../constants/navigation/app-routes.constant';
 import { EXPIRED_INVITATION_COPY } from '../../constants/copy/expired-invitation.constant';
 import { WEDDING_INFO } from '../../constants/identity/wedding.constant';
 import { InvitationStateService } from '../../services/invitation-state.service';
@@ -57,7 +57,7 @@ export class WeddingExpiredPageComponent implements OnInit {
 
     this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       const token =
-        (params['token'] as string | undefined) ??
+        (params[TOKEN_QUERY_PARAM] as string | undefined) ??
         this.invitationStateService.getToken() ??
         undefined;
 
@@ -65,7 +65,7 @@ export class WeddingExpiredPageComponent implements OnInit {
         return;
       }
 
-      this.invitationUrl = `${window.location.origin}${INVITATION_PREVIEW_PATH}?token=${encodeURIComponent(token)}`;
+      this.invitationUrl = `${window.location.origin}${INVITATION_PREVIEW_PATH}?${TOKEN_QUERY_PARAM}=${encodeURIComponent(token)}`;
       this.invitationStateService.load(token).pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
     });
   }

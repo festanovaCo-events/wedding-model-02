@@ -8,19 +8,19 @@
   <div class="welcome-modal__panel app-animated app-slide-in-down" #modalContent (click)="$event.stopPropagation()">
     <div class="welcome-modal__copy">
       <h1 class="welcome-modal__title">
-        Bienvenidos a la invitación de<br />{{ weddingInfo.couple.husbandName }} y {{ weddingInfo.couple.wifeName }}
+        {{ entrance.heartTitleLead }}<br />{{ weddingInfo.couple.husbandName }}{{ entrance.nameJoin }}{{ weddingInfo.couple.wifeName }}
       </h1>
       <span class="welcome-modal__subtitle">
-        La música de fondo es parte de la experiencia
+        {{ entrance.musicNote }}
       </span>
     </div>
 
     <div class="welcome-modal__actions">
       <button type="button" (click)="onAccept(true)" class="welcome-modal__btn">
-        INGRESAR CON MÚSICA
+        {{ entrance.enterWithMusic }}
       </button>
       <button type="button" (click)="onAccept(false)" class="welcome-modal__btn">
-        INGRESAR SIN MÚSICA
+        {{ entrance.enterWithoutMusic }}
       </button>
     </div>
   </div>
