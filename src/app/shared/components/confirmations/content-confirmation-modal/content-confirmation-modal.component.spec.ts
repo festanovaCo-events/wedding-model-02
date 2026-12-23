@@ -64,7 +64,8 @@ describe('ContentConfirmationModalComponent', () => {
     expect(component.currentStep).toBe('loading');
     tick(GUEST_STEP_DELAY_MS);
     expect(component.currentStep).toBe('guests');
-    expect(component.maximumAdditionalGuests).toBe(1);
+    expect(component.maximumSeats).toBe(2);
+    expect(component.names).toEqual(['Jorge Mestre']);
     expect(component.partialQuotasMessage).toBe('Solo estás registrando 1 de 2 cupos.');
   }));
 

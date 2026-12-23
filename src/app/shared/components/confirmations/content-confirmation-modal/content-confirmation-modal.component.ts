@@ -64,12 +64,8 @@ export class ContentConfirmationModalComponent implements OnInit {
     return this.guestList.names;
   }
 
-  get additionalGuests(): readonly string[] {
-    return this.guestList.additionalGuests;
-  }
-
-  get maximumAdditionalGuests(): number {
-    return this.guestList.additionalSeatLimit;
+  get maximumSeats(): number {
+    return this.guestList.maximumSeats;
   }
 
   get canAddMoreGuests(): boolean {

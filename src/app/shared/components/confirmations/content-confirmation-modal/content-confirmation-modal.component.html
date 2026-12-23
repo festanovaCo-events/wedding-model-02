@@ -73,12 +73,17 @@
         </div>
 
         <div class="w-full">
-            <p class="text-sm text-gray-600 mt-4">{{ copy.guestList(additionalGuests.length, maximumAdditionalGuests) }}</p>
-            <p class="text-sm text-gray-600">{{ copy.guestMaximum(maximumAdditionalGuests) }}</p>
+            <p class="text-sm text-gray-600 mt-4">{{ copy.guestList(names.length, maximumSeats) }}</p>
+            <p class="text-sm text-gray-600">{{ copy.guestMaximum(maximumSeats) }}</p>
             <ul class="mt-4 space-y-2 text-gray-700">
-                <li *ngFor="let nombre of additionalGuests" class="flex justify-between items-center">
-                    <p class="text-[28px] font-cookie text-theme-text font-medium capitalize">{{ nombre }}</p>
-                    <button type="button" (click)="deleteName(nombre)"
+                <li *ngFor="let nombre of names" class="flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <p class="text-[28px] font-cookie text-theme-text font-medium capitalize">{{ nombre }}</p>
+                        <span *ngIf="nombre === hostName" class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                            {{ copy.assigned }}
+                        </span>
+                    </div>
+                    <button *ngIf="nombre !== hostName" type="button" (click)="deleteName(nombre)"
                         class="text-primary-soft text-sm hover:underline cursor-pointer">
                         {{ copy.deleteGuest }}
                     </button>
