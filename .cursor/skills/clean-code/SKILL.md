@@ -95,7 +95,7 @@ Estas reglas se aplican así en **wedding-model-02**. El cambio se queda en el d
 - UI del modelo: `src/app/components/` (hero, invitation, events, timeline, passes, gifts, rsvp, adults-only, footer).
 - Página: `src/app/pages/model-page/`.
 - Shared: `src/app/shared/` (servicios, dominio, temas, layout, confirmaciones).
-- Copy y datos del modelo: `src/app/constants/m02-info.ts` + `src/app/shared/constants/wedding-info.ts`.
+- Copy y datos del modelo: `src/app/constants/copy/m02.constant.ts`, `src/app/constants/identity/m02.constant.ts` + `src/app/shared/constants/identity/wedding.constant.ts`.
 - Estilos del modelo: `src/styles/model-02.css` con prefijo `m02-*`.
 - Assets del modelo: `src/assets/images/model-02/`. Decoración compartida: el resto de `src/assets/images/`.
 - La ruta activa usa `pages/` + `shared/` + `components/`. No añadas código nuevo bajo `src/app/features/`.
