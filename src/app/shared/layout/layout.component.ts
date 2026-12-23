@@ -20,7 +20,7 @@ import { LoaderHeartComponent } from '../components/common/entrances/loader-hear
 import { SplashMusicComponent } from '../components/ui/lottie/splash-music/splash-music.component';
 import { FooterComponent } from '../components/common/footer/footer.component';
 import { MAX_LOADER_MS, MIN_LOADER_MS, SPLASH_PAUSE_DELAY_MS } from '../constants/ui-timing';
-import { WEDDING_INFO } from '../constants/wedding-info';
+import { WEDDING_INFO } from '../constants/identity/wedding-info';
 import { BackgroundMusicService } from '../services/background-music.service';
 import { ModalFlowService } from '../services/modal-flow.service';
 import { ScrollLockService } from '../services/scroll-lock.service';

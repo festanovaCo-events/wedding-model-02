@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
+import { WEDDING_INFO } from '../../shared/constants/identity/wedding-info';
 import { MODEL_02_INFO } from '../../constants/m02-info';
 
 @Component({

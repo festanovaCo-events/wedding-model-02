@@ -1,4 +1,4 @@
-import { WEDDING_INFO } from '../shared/constants/wedding-info';
+import { WEDDING_INFO } from '../shared/constants/identity/wedding-info';
 import { formatModelDate, formatModelTime } from '../shared/utils/wedding-datetime';
 
 const ceremony = WEDDING_INFO.events.ceremony;

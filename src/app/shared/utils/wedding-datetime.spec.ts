@@ -1,4 +1,4 @@
-import { WEDDING_INFO } from '../constants/wedding-info';
+import { WEDDING_INFO } from '../constants/identity/wedding-info';
 import { MODEL_02_INFO } from '../../constants/m02-info';
 import {
   formatLongDate,

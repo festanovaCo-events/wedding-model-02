@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { WEDDING_INFO } from '../constants/wedding-info';
+import { WEDDING_INFO } from '../constants/identity/wedding-info';
 
 @Injectable({ providedIn: 'root' })
 export class BackgroundMusicService {

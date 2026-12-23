@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { SITE_CREDIT } from '../../../constants/site-credit';
+import { SITE_CREDIT } from '../../../constants/copy/site-credit';
 
 @Component({
   selector: 'app-footer',
