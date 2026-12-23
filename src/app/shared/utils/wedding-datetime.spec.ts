@@ -1,5 +1,5 @@
 import { WEDDING_INFO } from '../constants/identity/wedding.constant';
-import { MODEL_02_INFO } from '../../constants/m02-info';
+import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
 import {
   formatLongDate,
   formatModelTime,

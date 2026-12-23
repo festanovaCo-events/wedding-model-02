@@ -6,7 +6,7 @@ import {
   SpoonAndForkIcon,
   Time04Icon,
 } from '@hugeicons/core-free-icons';
-import { Model02TimelineIcon } from './m02-info';
+import { Model02TimelineIcon } from '../copy/m02.constant';
 
 export const MODEL_02_TIMELINE_ICONS: Record<Model02TimelineIcon, typeof ChurchIcon> = {
   church: ChurchIcon,

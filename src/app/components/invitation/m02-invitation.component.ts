@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
-import { MODEL_02_INFO } from '../../constants/m02-info';
+import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
 
 @Component({
   selector: 'app-m02-invitation',

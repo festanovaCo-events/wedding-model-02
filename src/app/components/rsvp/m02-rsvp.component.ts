@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { CheckmarkCircle02Icon } from '@hugeicons/core-free-icons';
 import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
-import { MODEL_02_INFO } from '../../constants/m02-info';
+import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
 import { ConfirmationStatusComponent } from '../../shared/components/confirmations/confirmation-status/confirmation-status.component';
 import { DeclinedStatusComponent } from '../../shared/components/confirmations/declined-status/declined-status.component';
 import { ErrorStatusComponent } from '../../shared/components/confirmations/error-status/error-status.component';
