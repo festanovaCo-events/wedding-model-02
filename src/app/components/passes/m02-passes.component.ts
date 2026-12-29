@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
-import { TicketsIcon } from '@hugeicons/core-free-icons';
+import TicketsIcon from '@hugeicons/core-free-icons/TicketsIcon';
 import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
 import { InvitationStateService } from '../../shared/services/invitation-state.service';
 

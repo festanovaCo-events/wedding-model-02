@@ -1,12 +1,11 @@
 import { Inject, Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
-import { catchError, finalize, map, switchMap, tap } from 'rxjs/operators';
+import { catchError, map, switchMap, tap } from 'rxjs/operators';
 import { INVITATION_MESSAGES } from '../constants/copy/invitation-messages.constant';
 import {
   AcceptInvitationResponse,
   DeclineInvitationResponse,
   InvitationInfoResponse,
-  InvitationStatus,
   invitationStatusView,
 } from '../interfaces/invitation.interface';
 import { INVITATION_API, InvitationApi } from './invitation-api';
@@ -21,15 +20,10 @@ export class MissingInvitationTokenError extends Error {
 @Injectable({ providedIn: 'root' })
 export class InvitationStateService {
   private readonly invitationDataSubject = new BehaviorSubject<InvitationInfoResponse | null>(null);
-  private readonly loadingSubject = new BehaviorSubject<boolean>(false);
   private readonly errorSubject = new BehaviorSubject<string | null>(null);
 
   readonly invitationData$ = this.invitationDataSubject.asObservable();
-  readonly loading$ = this.loadingSubject.asObservable();
   readonly error$ = this.errorSubject.asObservable();
-  readonly status$: Observable<InvitationStatus | null> = this.invitationData$.pipe(
-    map((data) => data?.data.invitation.status ?? null),
-  );
   readonly seatsReserved$: Observable<number | null> = this.invitationData$.pipe(
     map((data) => data?.data.invitation.seats_reserved ?? null),
   );
@@ -94,13 +88,10 @@ export class InvitationStateService {
   }
 
   private read(invitationToken: string): Observable<InvitationInfoResponse> {
-    this.loadingSubject.next(true);
-
     return this.invitationApi.getInvitationInfo(invitationToken).pipe(
       tap((response) => {
         this.invitationDataSubject.next(response);
       }),
-      finalize(() => this.loadingSubject.next(false)),
     );
   }
 }

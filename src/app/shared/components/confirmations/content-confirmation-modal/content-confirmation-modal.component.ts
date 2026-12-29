@@ -189,9 +189,4 @@ export class ContentConfirmationModalComponent implements OnInit {
     window.clearTimeout(this.guestStepTimer);
     this.guestStepTimer = undefined;
   }
-
-  onClose(): void {
-    this.reset();
-    this.closeModal.emit();
-  }
 }

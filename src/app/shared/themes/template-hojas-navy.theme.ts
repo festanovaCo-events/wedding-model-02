@@ -3,7 +3,6 @@ import { WeddingTheme } from './theme.types';
 
 export const TEMPLATE_HOJAS_NAVY: WeddingTheme = {
   name: 'hojas-navy',
-  displayName: 'Hojas Navy',
   palette: {
     primary: '#425e87',
     primaryDark: '#0e243c',

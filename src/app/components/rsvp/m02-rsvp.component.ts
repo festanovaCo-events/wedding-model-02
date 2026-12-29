@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { combineLatest, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
-import { CheckmarkCircle02Icon } from '@hugeicons/core-free-icons';
+import CheckmarkCircle02Icon from '@hugeicons/core-free-icons/CheckmarkCircle02Icon';
 import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
 import { ConfirmationStatusComponent } from '../../shared/components/confirmations/confirmation-status/confirmation-status.component';

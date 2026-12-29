@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs/operators';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
-import { FavouriteIcon } from '@hugeicons/core-free-icons';
+import FavouriteIcon from '@hugeicons/core-free-icons/FavouriteIcon';
 import { ExpiredBannerComponent } from '../../components/expired-banner/expired-banner.component';
 import { InvitationCardComponent } from '../../components/invitation-card/invitation-card.component';
 import { APP_ROUTES, INVITATION_PREVIEW_PATH, TOKEN_QUERY_PARAM } from '../../constants/navigation/app-routes.constant';

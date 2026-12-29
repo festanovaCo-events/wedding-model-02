@@ -15,7 +15,6 @@ Documentacion especifica:
 
 - [Variables de entorno en Angular y Vercel](./docs/environments.md)
 - [Feature flags para mocks de API](./docs/api-mock-flags.md)
-- [Configuracion de cache para produccion](./docs/cache-config.md)
 - [Sistema de temas para templates](./docs/sistema-temas-template.md)
 
 ## Inicio Rapido

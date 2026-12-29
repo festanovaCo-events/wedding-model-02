@@ -3,7 +3,6 @@ import { WeddingTheme } from './theme.types';
 
 export const TEMPLATE_HOJAS_FOREST: WeddingTheme = {
   name: 'hojas-forest',
-  displayName: 'Hojas Forest',
   palette: {
     primary: '#4A6360',
     primaryDark: '#2f4643',

@@ -2,7 +2,9 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
-import { ArrowDown01Icon, FavouriteIcon, LinkSquare01Icon } from '@hugeicons/core-free-icons';
+import ArrowDown01Icon from '@hugeicons/core-free-icons/ArrowDown01Icon';
+import FavouriteIcon from '@hugeicons/core-free-icons/FavouriteIcon';
+import LinkSquare01Icon from '@hugeicons/core-free-icons/LinkSquare01Icon';
 import { PREVIEW_QUERY_PARAM, PREVIEW_QUERY_VALUE } from '../../constants/navigation/app-routes.constant';
 import { EXPIRED_INVITATION_COPY } from '../../constants/copy/expired-invitation.constant';
 

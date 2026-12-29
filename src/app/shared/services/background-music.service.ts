@@ -6,10 +6,6 @@ export class BackgroundMusicService {
   private audio: HTMLAudioElement | null = null;
   private playing = false;
 
-  get isPlaying(): boolean {
-    return this.playing;
-  }
-
   play(): void {
     this.ensureAudio();
     const audio = this.audio;
