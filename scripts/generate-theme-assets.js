@@ -1,35 +1,9 @@
 const { mkdirSync, readFileSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
 
-const DEFAULT_SVG_FILES = [
-  'images/banner-home/img_ondas01.svg',
-  'images/banner-instagram/img_ondas05.svg',
-  'images/banner-instagram/img_ondas06.svg',
-  'images/event-scheduler/img_cinta01.svg',
-  'images/event-scheduler/img_cinta02.svg',
-  'images/event-scheduler/img_circuloContador01.svg',
-  'images/event-scheduler/img_ondas02.svg',
-  'images/event-scheduler/img_lineas01.svg',
-  'images/instructions/img_ondas03.svg',
-  'images/instructions/img_ondas04.svg',
-  'images/instructions/tips.svg',
-  'images/instructions/vestuario.svg',
-];
+const DEFAULT_SVG_FILES = [];
 
-const DEFAULT_LOTTIE_FILES = [
-  'animations/arrow_continue.json',
-  'animations/camera.json',
-  'animations/dress.json',
-  'animations/gift.json',
-  'animations/heart.json',
-  'animations/heart_pulse.json',
-  'animations/instagram.json',
-  'animations/music.json',
-  'animations/party.json',
-  'animations/rings.json',
-  'animations/sounds.json',
-  'animations/tips.json',
-];
+const DEFAULT_LOTTIE_FILES = ['animations/heart.json', 'animations/music.json'];
 
 const FOREST_RGBA = [0.505882352941, 0.580392156863, 0.545098039216, 1];
 

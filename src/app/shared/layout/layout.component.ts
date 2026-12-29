@@ -45,7 +45,6 @@ export class LayoutComponent implements OnInit {
 
   isLoading = true;
   modalDismissed = false;
-  showContent = false;
   weddingInfo = WEDDING_INFO;
   readonly entrance = ENTRANCE_COPY;
 
@@ -135,7 +134,6 @@ export class LayoutComponent implements OnInit {
 
     this.initialLoaderSettled = true;
     this.isLoading = false;
-    this.showContent = true;
     if (!this.modalDismissed) {
       this.scrollLock.lock();
     }

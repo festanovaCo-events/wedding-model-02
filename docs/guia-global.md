@@ -1,6 +1,6 @@
 # Guia Global del Proyecto
 
-Esta guia centraliza como levantar, configurar, desarrollar y desplegar el proyecto `wedding-invitation-tmp`. Tambien enlaza las documentaciones especificas para profundizar en entornos, feature flags, cache y sistema de temas.
+Esta guia centraliza como levantar, configurar, desarrollar y desplegar el proyecto `wedding-model-02`. Tambien enlaza las documentaciones especificas para profundizar en entornos, feature flags y sistema de temas.
 
 ## Indice
 
@@ -13,14 +13,13 @@ Esta guia centraliza como levantar, configurar, desarrollar y desplegar el proye
 7. [Cambiar de template o tema](#cambiar-de-template-o-tema)
 8. [Agregar un nuevo tema](#agregar-un-nuevo-tema)
 9. [Build, pruebas y verificacion](#build-pruebas-y-verificacion)
-10. [Despliegue y cache](#despliegue-y-cache)
+10. [Despliegue](#despliegue)
 11. [Troubleshooting rapido](#troubleshooting-rapido)
 
 ## Documentacion Relacionada
 
 - [Variables de entorno en Angular y Vercel](./environments.md)
 - [Feature flags para mocks de API](./api-mock-flags.md)
-- [Configuracion de cache para produccion](./cache-config.md)
 - [Sistema de temas para templates](./sistema-temas-template.md)
 
 ## Requisitos
@@ -83,7 +82,7 @@ El comando abre Angular en:
 http://localhost:4200/
 ```
 
-Internamente, `npm start` ejecuta `ng serve -o`. Antes de iniciar, el hook `prestart` selecciona el tema activo y genera estilos de fuentes.
+Internamente, `npm start` ejecuta `ng serve -o`. Antes de iniciar, el hook `prestart` selecciona el tema activo y genera sus assets.
 
 ## Variables De Entorno
 
@@ -93,7 +92,7 @@ La variable usada actualmente por el frontend es:
 | --- | --- | --- | --- | --- |
 | `NG_APP_API_BASE_URL` | `environment.apiBaseUrl` | URL base del backend de invitaciones | `http://localhost:3000` | `https://api.tudominio.com` |
 
-El servicio que consume esta variable es `src/app/services/invitation.service.ts`. La usa para construir las rutas reales de:
+El servicio que consume esta variable es `src/app/shared/services/http-invitation-api.service.ts`. La usa para construir las rutas reales de:
 
 - Obtener informacion de invitacion.
 - Aceptar invitacion.
@@ -198,7 +197,6 @@ El hook `prebuild` ejecuta:
 
 ```bash
 node scripts/select-theme.js
-node scripts/generate-fonts-inline.js
 node scripts/generate-environment.js
 ```
 
@@ -218,39 +216,7 @@ y asignala al entorno `Production`.
 
 ## Feature Flags
 
-El proyecto tiene dos grupos de flags.
-
-### Flags De UI
-
-Archivo:
-
-```text
-src/app/constants/feature-flags.ts
-```
-
-Controlan funcionalidades visibles de la invitacion:
-
-| Flag | Uso |
-| --- | --- |
-| `MUSIC_CARD` | Muestra u oculta la tarjeta de musica en instrucciones. |
-| `SUGGEST_SONG` | Muestra u oculta la opcion de sugerir cancion en confirmaciones. |
-| `SCHEDULE_PARTY` | Muestra u oculta la opcion de agendar fiesta. |
-| `SCHEDULE_CEREMONY` | Muestra u oculta la opcion de agendar ceremonia. |
-
-Ejemplo:
-
-```typescript
-export const FEATURE_FLAGS = {
-  MUSIC_CARD: true,
-  SUGGEST_SONG: true,
-  SCHEDULE_PARTY: true,
-  SCHEDULE_CEREMONY: true,
-} as const;
-```
-
-### Flags De Mocks De API
-
-Archivo:
+Los unicos flags del proyecto son los de mocks de API. Archivo:
 
 ```text
 src/app/shared/constants/navigation/api-mock-flags.constant.ts
@@ -295,7 +261,7 @@ npm run theme:forest
 Estos comandos ejecutan `scripts/select-theme.js`, que:
 
 1. Valida el tema.
-2. Genera `src/app/themes/active-theme.ts`.
+2. Genera `src/app/shared/themes/active-theme.ts`.
 3. Recolorea SVG y Lottie.
 4. Escribe assets generados en `src/assets/generated/active/`.
 
@@ -317,7 +283,7 @@ TEMPLATE_THEME=hojas-forest npm start
 Estos archivos son generados:
 
 ```text
-src/app/themes/active-theme.ts
+src/app/shared/themes/active-theme.ts
 src/assets/generated/active/
 ```
 
@@ -332,46 +298,40 @@ Paso a paso:
 1. Crea el archivo del tema:
 
 ```text
-src/app/themes/template-<nombre>.theme.ts
+src/app/shared/themes/template-<nombre>.theme.ts
 ```
 
 2. Agrega el nombre en `ThemeName`:
 
 ```text
-src/app/themes/theme.types.ts
+src/app/shared/themes/theme.types.ts
 ```
 
-3. Registra el tema en:
-
-```text
-src/app/themes/themes.ts
-```
-
-4. Agrega el tema en `THEMES` dentro de:
+3. Agrega el tema en `THEMES` dentro de:
 
 ```text
 scripts/select-theme.js
 ```
 
-5. Agrega el mapeo de colores para SVG y Lottie en `THEME_COLOR_MAPS` dentro de:
+4. Agrega el mapeo de colores para SVG y Lottie en `THEME_COLOR_MAPS` dentro de:
 
 ```text
 scripts/generate-theme-assets.js
 ```
 
-6. Agrega un script opcional en `package.json`:
+5. Agrega un script opcional en `package.json`:
 
 ```json
 "theme:nuevo": "node scripts/select-theme.js hojas-nuevo"
 ```
 
-7. Ejecuta el selector:
+6. Ejecuta el selector:
 
 ```bash
 npm run theme:nuevo
 ```
 
-8. Verifica visualmente que los assets generados correspondan al nuevo tema.
+7. Verifica visualmente que los assets generados correspondan al nuevo tema.
 
 ## Build, Pruebas Y Verificacion
 
@@ -402,7 +362,7 @@ npm run predeploy
 Esto sirve el contenido de:
 
 ```text
-dist/wedding-invitation-tmp/browser
+dist/wedding-model-02/browser
 ```
 
 en:
@@ -411,35 +371,15 @@ en:
 http://localhost:8080/
 ```
 
-## Despliegue Y Cache
+## Despliegue
+
+El proyecto se despliega en Vercel. El comando de build y los rewrites estan en `vercel.json`.
 
 El build de produccion queda en:
 
 ```text
-dist/wedding-invitation-tmp/browser
+dist/wedding-model-02/browser
 ```
-
-El proyecto incluye configuraciones de cache para distintas plataformas:
-
-- `.htaccess` para Apache.
-- `nginx.conf` para Nginx.
-- `_headers` para Netlify/Vercel.
-- `scripts/copy-cache-config.js` para copiar `.htaccess` y `_headers` al build.
-
-Flujo recomendado:
-
-```bash
-npm run build
-node scripts/copy-cache-config.js
-```
-
-Luego despliega el contenido de:
-
-```text
-dist/wedding-invitation-tmp/browser
-```
-
-Para mas detalle, revisa [Configuracion de cache para produccion](./cache-config.md).
 
 ## Troubleshooting Rapido
 
@@ -499,8 +439,8 @@ node scripts/select-theme.js
 Edita el archivo del tema:
 
 ```text
-src/app/themes/template-hojas-navy.theme.ts
-src/app/themes/template-hojas-forest.theme.ts
+src/app/shared/themes/template-hojas-navy.theme.ts
+src/app/shared/themes/template-hojas-forest.theme.ts
 ```
 
 Despues ejecuta:

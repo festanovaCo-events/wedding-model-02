@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
-import { GiftIcon, Mail01Icon } from '@hugeicons/core-free-icons';
+import GiftIcon from '@hugeicons/core-free-icons/GiftIcon';
+import Mail01Icon from '@hugeicons/core-free-icons/Mail01Icon';
 import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
 
 @Component({
   selector: 'app-m02-gifts',
   standalone: true,
-  imports: [CommonModule, HugeiconsIconComponent],
+  imports: [HugeiconsIconComponent],
   templateUrl: './m02-gifts.component.html',
 })
 export class M02GiftsComponent {

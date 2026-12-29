@@ -50,11 +50,11 @@ src/environments/
 En tu código **siempre importas el archivo base**:
 
 ```typescript
-// En invitation.service.ts o cualquier componente
-import { environment } from '../../environments/environment';
+// En src/app/shared/services/http-invitation-api.service.ts
+import { environment } from '../../../environments/environment';
 
 // Usas las variables
-const url = `${environment.apiBaseUrl}/api/invitation`;
+const url = `${environment.apiBaseUrl}${API_ROUTES.invitation.getInfo(invitationToken)}`;
 ```
 
 ### 2. Cómo Angular Decide Qué Archivo Usar
@@ -117,6 +117,7 @@ El script `scripts/generate-environment.js` **genera los archivos automáticamen
 4. Ejecuta: npm run build
    ↓
 5. Se ejecuta el hook "prebuild":
+   → node scripts/select-theme.js
    → node scripts/generate-environment.js
    ↓
 6. El script lee variables de entorno de Vercel:
@@ -125,6 +126,7 @@ El script `scripts/generate-environment.js` **genera los archivos automáticamen
 7. Genera los archivos:
    → environment.ts (archivo base)
    → environment.prod.ts (producción)
+   → environment.development.ts (desarrollo)
    ↓
 8. Continúa con: ng build --configuration production
    ↓
@@ -135,7 +137,7 @@ El script `scripts/generate-environment.js` **genera los archivos automáticamen
 
 ### Detalles del Script
 
-El script `generate-environment.js` hace lo siguiente:
+De forma simplificada, el script `generate-environment.js` hace lo siguiente (también genera `environment.development.ts`, con `production: false`):
 
 ```javascript
 // 1. Lee variables de entorno de Vercel
@@ -161,8 +163,8 @@ El script se ejecuta automáticamente gracias al hook `prebuild`:
 ```json
 {
   "scripts": {
-    "prebuild": "node scripts/generate-fonts-inline.js && node scripts/generate-environment.js",
-    "build": "ng build --configuration production"
+    "prebuild": "node scripts/select-theme.js && node scripts/generate-environment.js",
+    "build": "NG_BUILD_MAX_WORKERS=1 ng build --configuration production"
   }
 }
 ```
@@ -219,14 +221,7 @@ Si necesitas agregar más variables:
 
 2. **Agrega la variable en Vercel** con el nombre `NG_APP_API_KEY`
 
-3. **Actualiza los archivos de entorno** para incluir la nueva propiedad:
-   ```typescript
-   export const environment = {
-     production: true,
-     apiBaseUrl: '...',
-     apiKey: '...'  // Nueva propiedad
-   };
-   ```
+3. **Ejecuta `node scripts/generate-environment.js`**. La propiedad se agrega sola a los tres archivos de entorno; no los edites a mano.
 
 ---
 
@@ -307,7 +302,7 @@ Valores: https://api.tudominio.com (desde NG_APP_API_BASE_URL)
 ## Archivos Relacionados
 
 - `src/environments/environment.ts` - Archivo base (generado)
-- `src/environments/environment.development.ts` - Desarrollo local
+- `src/environments/environment.development.ts` - Desarrollo local (generado)
 - `src/environments/environment.prod.ts` - Producción (generado)
 - `scripts/generate-environment.js` - Script de generación
 - `angular.json` - Configuración de fileReplacements

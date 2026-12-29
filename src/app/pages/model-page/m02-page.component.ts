@@ -1,5 +1,4 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY } from 'rxjs';
@@ -28,7 +27,6 @@ import { shouldShowExpiredInvitationPage } from '../../shared/utils/confirmation
   selector: 'app-m02-page',
   standalone: true,
   imports: [
-    CommonModule,
     M02HeroComponent,
     M02InvitationComponent,
     M02EventsComponent,

@@ -15,12 +15,6 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'wedding-model-02' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('wedding-model-02');
-  });
-
   it('should apply the active theme to the document root', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();

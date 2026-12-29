@@ -9,8 +9,10 @@ El sistema permite seguir trabajando y probando flujos del frontend aunque el ba
 ## Archivos Principales
 
 - `src/app/shared/constants/navigation/api-mock-flags.constant.ts`: define qué endpoints usan mock o API real.
-- `src/app/mocks/invitation.mock.ts`: contiene las respuestas mock tipadas.
-- `src/app/services/invitation.service.ts`: decide si devuelve el mock o llama al backend.
+- `src/app/shared/mocks/invitation.mock.ts`: contiene las respuestas mock tipadas.
+- `src/app/shared/mocks/invitation-mock-api.service.ts`: simula el API con estado en memoria.
+- `src/app/shared/services/routed-invitation-api.service.ts`: decide si usa el mock o llama al backend.
+- `src/app/shared/services/http-invitation-api.service.ts`: llama al backend real.
 - `src/app/shared/constants/navigation/api-routes.constant.ts`: mantiene las rutas reales centralizadas.
 
 ## Cómo Activar o Desactivar Mocks
@@ -29,7 +31,7 @@ export const API_MOCK_FLAGS = {
 
 El significado de cada valor es:
 
-- `true`: usa la respuesta mock definida en `src/app/mocks/invitation.mock.ts`.
+- `true`: usa la respuesta mock definida en `src/app/shared/mocks/invitation.mock.ts`.
 - `false`: consume el endpoint real usando `HttpClient`.
 
 ## Endpoints Disponibles
@@ -80,18 +82,12 @@ export const API_MOCK_FLAGS = {
 
 ## Cómo Cambiar las Respuestas Mock
 
-Las respuestas están en `src/app/mocks/invitation.mock.ts` y usan las interfaces de `src/app/interfaces/invitation.interface.ts`.
+Las respuestas están en `src/app/shared/mocks/invitation.mock.ts` y usan las interfaces de `src/app/shared/interfaces/invitation.interface.ts`.
 
-Por ejemplo, para simular una invitación ya aceptada, cambia el estado del mock `getInfo`:
+Ahí puedes cambiar el nombre, los cupos o los invitados. El `status` no: `createInitialState`, en `invitation-mock-api.service.ts`, siempre arranca en `PENDING`. Para simular una invitación ya aceptada, cambia ese valor:
 
 ```typescript
-invitation: {
-  // ...
-  status: 'ACCEPTED',
-  guests: [
-    { id: 'guest-1', name: 'Invitado Demo' }
-  ]
-}
+status: 'ACCEPTED',
 ```
 
 Mantén la forma de los datos igual a la del backend para que los componentes se comporten como si estuvieran consumiendo el API real.
@@ -100,7 +96,6 @@ Mantén la forma de los datos igual a la del backend para que los componentes se
 
 - Los mocks actuales simulan una API con estado en memoria durante la sesión: aceptar o rechazar actualiza el resultado posterior de `getInfo` para el mismo token.
 - Al recargar la página se reinicia el estado mock; no persiste en `localStorage`.
-- Los flags de API están separados de `src/app/constants/feature-flags.ts`, que queda reservado para controlar funcionalidades visuales o de UI.
 
 ## Verificación
 
@@ -110,4 +105,4 @@ Después de cambiar flags, mocks o el servicio, ejecuta:
 npm test -- --watch=false
 ```
 
-Las pruebas de `src/app/services/invitation.service.spec.ts` validan que cada endpoint pueda alternar entre mock y llamada real.
+Las pruebas de `src/app/shared/services/routed-invitation-api.service.spec.ts` validan que cada endpoint pueda alternar entre mock y llamada real.

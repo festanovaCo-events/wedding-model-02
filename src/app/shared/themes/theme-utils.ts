@@ -2,10 +2,6 @@ import { WeddingTheme } from './theme.types';
 
 export type ThemeStyleProperties = Record<`--theme-${string}`, string>;
 
-function cssUrl(assetPath: string): string {
-  return `url("${assetPath}")`;
-}
-
 export function buildThemeStyleProperties(theme: WeddingTheme): ThemeStyleProperties {
   return {
     '--theme-primary': theme.palette.primary,
@@ -24,18 +20,6 @@ export function buildThemeStyleProperties(theme: WeddingTheme): ThemeStyleProper
     '--theme-success': theme.palette.success,
     '--theme-info': theme.palette.info,
     '--theme-border': theme.palette.border,
-    '--theme-banner-home-bg': cssUrl(theme.assets.bannerImage),
-    '--theme-banner-home-waves': cssUrl(theme.assets.decorations.bannerHomeWaves),
-    '--theme-banner-instagram-bg': cssUrl(theme.assets.instagramBackground),
-    '--theme-banner-instagram-top-waves': cssUrl(theme.assets.decorations.bannerInstagramTopWaves),
-    '--theme-banner-instagram-bottom-waves': cssUrl(theme.assets.decorations.bannerInstagramBottomWaves),
-    '--theme-event-card-belt-left': cssUrl(theme.assets.decorations.eventCardBeltLeft),
-    '--theme-event-card-belt-right': cssUrl(theme.assets.decorations.eventCardBeltRight),
-    '--theme-countdown-circle': cssUrl(theme.assets.decorations.countdownCircle),
-    '--theme-event-schedule-waves': cssUrl(theme.assets.decorations.eventScheduleWaves),
-    '--theme-event-schedule-lines': cssUrl(theme.assets.decorations.eventScheduleLines),
-    '--theme-instructions-waves-top': cssUrl(theme.assets.decorations.instructionsWavesTop),
-    '--theme-instructions-waves-bottom': cssUrl(theme.assets.decorations.instructionsWavesBottom),
   };
 }
 

@@ -8,12 +8,12 @@ El proyecto usa una base común para varios templates visuales, por ejemplo `hoj
 
 ## Archivos Principales
 
-- `src/app/themes/theme.types.ts`: define el contrato `WeddingTheme`.
-- `src/app/themes/template-hojas-navy.theme.ts`: paleta y assets del tema navy.
-- `src/app/themes/template-hojas-forest.theme.ts`: paleta y assets del tema forest.
-- `src/app/themes/active-theme.ts`: archivo generado automáticamente con el tema activo.
-- `src/app/themes/theme-assets.ts`: importa Lotties generados y define paths de assets activos.
-- `src/app/themes/theme-utils.ts`: convierte la paleta del tema en variables CSS `--theme-*`.
+- `src/app/shared/themes/theme.types.ts`: define el contrato `WeddingTheme`.
+- `src/app/shared/themes/template-hojas-navy.theme.ts`: paleta y assets del tema navy.
+- `src/app/shared/themes/template-hojas-forest.theme.ts`: paleta y assets del tema forest.
+- `src/app/shared/themes/active-theme.ts`: archivo generado automáticamente con el tema activo.
+- `src/app/shared/themes/theme-assets.ts`: importa los Lotties generados (`heart` y `music`) y define la ruta de la música.
+- `src/app/shared/themes/theme-utils.ts`: convierte la paleta del tema en variables CSS `--theme-*`.
 - `scripts/select-theme.js`: selecciona el tema activo y genera assets activos.
 - `scripts/generate-theme-assets.js`: recolorea SVG y Lottie desde los assets base.
 - `src/assets/generated/active/`: salida generada con SVG/Lottie ya recoloreados.
@@ -34,14 +34,14 @@ TEMPLATE_THEME=hojas-navy npm run build
 TEMPLATE_THEME=hojas-forest npm run build
 ```
 
-Los hooks `prestart`, `prebuild` y `pretest` ejecutan `scripts/select-theme.js`. Si no pasas un tema explícito, el script conserva el tema activo actual leyendo `src/app/themes/active-theme.ts`.
+Los hooks `prestart`, `prebuild` y `pretest` ejecutan `scripts/select-theme.js`. Si no pasas un tema explícito, el script conserva el tema activo actual leyendo `src/app/shared/themes/active-theme.ts`.
 
 ## Flujo de Generación
 
 Cuando se selecciona un tema:
 
 1. `scripts/select-theme.js` valida el nombre del tema.
-2. Genera `src/app/themes/active-theme.ts`.
+2. Genera `src/app/shared/themes/active-theme.ts`.
 3. Ejecuta `generateThemeAssets(themeName)`.
 4. Escribe SVG y Lottie recoloreados en `src/assets/generated/active/`.
 5. Angular importa los Lotties desde `assets/generated/active/animations`.
@@ -89,6 +89,8 @@ Y se usan en componentes:
 
 Los SVG y Lottie no se recolorean por CSS global. Se generan desde los assets base usando `scripts/generate-theme-assets.js`.
 
+Hoy solo se generan `heart.json` y `music.json`. No hay SVG por tema: `DEFAULT_SVG_FILES` está vacío. Para que un archivo cambie de color con el tema, agrégalo a `DEFAULT_SVG_FILES` o `DEFAULT_LOTTIE_FILES` en ese script.
+
 Entradas base:
 
 - `src/assets/images/...`
@@ -106,9 +108,10 @@ Salida activa:
 1. Agrega la propiedad en `ThemePalette` dentro de `theme.types.ts`.
 2. Define el valor en cada `template-*.theme.ts`.
 3. Expón la variable en `theme-utils.ts`.
-4. Agrega el token Tailwind en `styles.css`.
-5. Usa la clase semántica en el componente.
-6. Agrega o actualiza tests en `src/app/themes/*.spec.ts`.
+4. Agrégala en `PALETTE_TO_CSS_VAR` dentro de `scripts/select-theme.js`.
+5. Agrega el token Tailwind en `styles.css`.
+6. Usa la clase semántica en el componente.
+7. Agrega o actualiza tests en `src/app/shared/themes/*.spec.ts`.
 
 Ejemplo:
 
@@ -126,12 +129,11 @@ cardHeading: '#8B6F4A'
 
 ## Agregar un Nuevo Tema
 
-1. Crea `src/app/themes/template-<nombre>.theme.ts`.
+1. Crea `src/app/shared/themes/template-<nombre>.theme.ts`.
 2. Agrega el tema al tipo `ThemeName`.
-3. Regístralo en `src/app/themes/themes.ts`.
-4. Agrega el tema en `THEMES` dentro de `scripts/select-theme.js`.
-5. Agrega su mapeo de colores en `THEME_COLOR_MAPS` dentro de `scripts/generate-theme-assets.js`.
-6. Agrega un script opcional en `package.json`, por ejemplo:
+3. Agrega el tema en `THEMES` dentro de `scripts/select-theme.js`.
+4. Agrega su mapeo de colores en `THEME_COLOR_MAPS` dentro de `scripts/generate-theme-assets.js`.
+5. Agrega un script opcional en `package.json`, por ejemplo:
 
 ```json
 "theme:nuevo": "node scripts/select-theme.js hojas-nuevo"
@@ -149,16 +151,14 @@ npm run build
 
 También conviene revisar visualmente:
 
-- Banner principal.
-- Countdown.
-- Tarjetas de eventos.
-- Instrucciones.
-- Modales.
-- Confirmación.
-- Lotties generados.
+- Loader inicial y botón de música (Lotties generados).
+- Modal de bienvenida.
+- Modales de confirmación.
+- Página de invitación expirada.
+- Footer.
 
 ## Notas
 
-- `src/app/themes/active-theme.ts` es generado. No debe editarse manualmente.
+- `src/app/shared/themes/active-theme.ts` es generado. No debe editarse manualmente.
 - `src/assets/generated/active/` también es generado, pero debe existir antes de compilar porque Angular importa JSON desde ahí.
 - El warning del IDE sobre `@theme` en `styles.css` es por sintaxis Tailwind v4 CSS-first. El build compila correctamente.

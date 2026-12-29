@@ -11,7 +11,6 @@
   --m02-torn-shadow-bg: rgba(0, 0, 0, .25);
   --m02-torn-strip-color: #fff;
   --m02-torn-edge-height: 16px;
-  --m02-torn-top-clip-path: polygon(0% 56%, 3% 62%, 5% 97%, 8% 74%, 10% 22%, 13% 83%, 15% 48%, 18% 53%, 20% 88%, 23% 92%, 25% 77%, 28% 47%, 30% 3%, 33% 93%, 35% 12%, 38% 33%, 40% 21%, 43% 62%, 45% 39%, 48% 49%, 50% 74%, 53% 86%, 55% 40%, 57% 27%, 60% 87%, 63% 35%, 65% 18%, 68% 24%, 70% 1%, 73% 17%, 75% 71%, 78% 69%, 80% 40%, 83% 73%, 85% 2%, 88% 64%, 90% 23%, 93% 15%, 95% 19%, 98% 32%, 100% 29%, 100% calc(100% + 1px), 0% calc(100% + 1px));
   --m02-torn-bottom-clip-path: polygon(0% 45%, 3% 74%, 5% 91%, 8% 64%, 10% 73%, 13% 91%, 15% 64%, 18% 46%, 20% 78%, 23% 7%, 25% 19%, 28% 39%, 30% 97%, 33% 71%, 35% 41%, 38% 82%, 40% 45%, 43% 76%, 45% 27%, 48% 66%, 50% 42%, 53% 62%, 55% 98%, 57% 14%, 60% 68%, 63% 73%, 65% 55%, 68% 1%, 70% 70%, 73% 33%, 75% 86%, 78% 52%, 80% 1%, 83% 43%, 85% 5%, 88% 8%, 90% 69%, 93% 57%, 95% 62%, 98% 77%, 100% 5%, 100% -10%, 0% -10%);
 }
 
@@ -53,21 +52,6 @@ html:has(.m02-page) app-footer > footer {
   width: 175px;
   opacity: .95;
   z-index: 1;
-}
-
-.m02-botanical--mid-left {
-  left: -48px;
-  top: 18%;
-  width: 120px;
-  transform: scaleX(-1);
-  opacity: .9;
-}
-
-.m02-botanical--mid-right {
-  right: -40px;
-  bottom: 8%;
-  width: 110px;
-  opacity: .85;
 }
 
 .m02-botanical--invite-right {
@@ -452,12 +436,6 @@ html:has(.m02-page) app-footer > footer {
 
 .m02-btn:hover {
   background: #3a4a3e
-}
-
-.m02-btn--large {
-  padding: .85rem 2.5rem;
-  font-size: .75rem;
-  margin-top: .75rem
 }
 
 .m02-btn--pill {
@@ -970,16 +948,6 @@ html:has(.m02-page) app-footer > footer {
     right: -18px;
   }
 
-  .m02-botanical--mid-left {
-    width: 92px;
-    left: -36px;
-  }
-
-  .m02-botanical--mid-right {
-    width: 86px;
-    right: -28px;
-  }
-
   .m02-botanical--invite-right {
     width: 118px;
     right: -22px;
@@ -1073,7 +1041,6 @@ html:has(.m02-page) app-footer > footer {
   }
 
   .m02-btn,
-  .m02-btn--large,
   .m02-btn--pill {
     max-width: 100%;
     min-width: 0;
